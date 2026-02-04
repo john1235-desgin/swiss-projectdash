@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Exam Schedule Dashboard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f6fa;
+      color: #333;
+    }
+
+    /* ===== Layout ===== */
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 240px;
+      background: #ffffff;
+      border-right: 1px solid #eee;
+      padding: 20px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #7b2cff;
+      margin-bottom: 30px;
+    }
+
+    .menu a {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      color: #555;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      background: #f2eaff;
+      color: #7b2cff;
+    }
+
+    /* ===== Main Content ===== */
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+
+    /* ===== Top Bar ===== */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+    }
+
+    .search {
+      width: 45%;
+      position: relative;
+    }
+
+    .search input {
+      width: 100%;
+      padding: 12px 40px 12px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      outline: none;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .avatar {
+      width: 100;
+      height: 100;
+      border-radius: 50;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    
+    }
+    .user {
+      font-size: 14px;
+    }
+
+    /* ===== Header ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header h2 {
+      font-size: 22px;
+    }
+
+    .add-btn {
+      background: #792cff00;
+      color: #7b3fe4;
+      border: 2px solid #7b3fe4;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* ===== Table Card ===== */
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 800px;
+    }
+
+    thead {
+      background: #faf7ff;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+      font-size: 14px;
+      border-bottom: 1px solid #eee;
+    }
+
+    tbody tr:hover {
+      background: #fafafa;
+    }
+
+    .actions span {
+      cursor: pointer;
+      margin-right: 10px;
+      color: #7b2cff;
+      font-weight: bold;
+    }
+
+    /* ===== Pagination ===== */
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .pagination button {
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .pagination .active {
+      background: #7b2cff;
+      color: white;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+
+      .search input {
+        width: 100%;
+      }
+
+      table {
+        min-width: 600px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <img src="spik.jpg" alt=1>
+    <div class="logo">SPIK</div>
+    <nav class="menu">
+      <a href="#">Home</a>
+      <a href="#">Students</a>
+      <a href="#">Lecturer</a>
+      <a href="#">Library</a>
+      <a href="#">Account</a>
+      <a href="#">Class</a>
+      <a href="index.html">Subject</a>
+      <a href="#">Routine</a>
+      <a href="scool attendance.html">Attendance</a>
+      <a href="#" class="active">Exam</a>
+      <a href="#">Notice</a>
+      <a href="#">Transport</a>
+      <a href="#">Hostel</a>
+    </nav>
+  </aside>
+
+   <!-- Main -->
+   <main class="main">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="search">
+        <input type="text" placeholder="What do you want to find?" />
+      </div>
+      <div class="profile">
+        <div class="avatar">
+          <img src="j9.jpg">
+        </div>
+        <strong>Priscilla Lily</strong>
+
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <h2>Examination</h2>
+      <button class="add-btn">+ Add New</button>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+      <h3 style="margin-bottom: 10px;">All Exam Schedule</h3>
+
+      <table>
+        <thead>
+          <tr>
+            <th><input type="checkbox"></th>
+            <th>Exam Name</th>
+            <th>Subject</th>
+            <th>Roll</th>
+            <th>Attendance</th>
+            <th>Class</th>
+            <th>Date / Time</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>Mathematics</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>Chemistry</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>Accounting</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>English</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>Physics</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>Literature</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>Accounting</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>Chemistry</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>Class Test</td>
+            <td>Physics</td>
+            <td>4</td>
+            <td>100%</td>
+            <td>A</td>
+            <td>12/09/2025<br>10am - 11am</td>
+            <td class="actions"><span>✏</span><span>🗑</span></td>
+          </tr>
+
+        </tbody>
+      </table>
+
+      
+
+      <!-- Pagination -->
+<div class="pagination">
+  <button class="page-btn">«</button>
+  <a href="scool attendance.html">
+    <button class="page-btn">1</button>
+  </a>
+  <a href="">
+    <a href="index.html">
+    <button class="page-btn">2</button>
+  </a>
+  <button class="page-btn active">3</button>
+  <button class="page-btn">4</button>
+  <button class="page-btn">5</button>
+  <span style="padding:0 12px">...</span>
+  <button class="page-btn">100</button>
+  <button class="page-btn">»</button>
+</div>
+</div>
+
+  </main>
+</div>
+
+</body>
+</html>
